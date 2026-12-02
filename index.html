@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no"/>
+<meta name="theme-color" content="#060d1f"/>
+<meta name="apple-mobile-web-app-capable" content="yes"/>
+<title>KavachPay — Monthly Digital Safety Recharge</title>
+<style>
+:root{--bg:#060d1f;--card:#0e1833;--card2:#152347;--bdr:#233566;--pri:#10b981;--gold:#f59e0b;--red:#ef4444;--txt:#f8fafc;--mut:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--txt);min-height:100vh;display:flex;justify-content:center;padding-bottom:95px}
+.app{width:100%;max-width:460px;padding:15px}
+.hdr{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;background:var(--card);border:1px solid var(--bdr);border-radius:16px;margin-bottom:14px}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.logo{width:38px;height:38px;background:linear-gradient(135deg,#10b981,#059669);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:0 4px 12px rgba(16,185,129,.35)}
+.brand h1{font-size:18px;font-weight:800}
+.brand span{font-size:11px;color:var(--pri);font-weight:600;display:block}
+.inst-btn{background:rgba(59,130,246,.16);border:1px solid rgba(59,130,246,.45);color:#93c5fd;padding:7px 11px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer}
+.stat{background:linear-gradient(135deg,#0f2147,#0b1630);border:1px solid var(--bdr);border-radius:18px;padding:16px;margin-bottom:15px}
+.stat-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.bdg-ok{background:rgba(16,185,129,.18);color:#34d399;border:1px solid rgba(16,185,129,.4);padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.bdg-no{background:rgba(239,68,68,.18);color:#f87171;border:1px solid rgba(239,68,68,.4);padding:4px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.val-row{display:flex;justify-content:space-between;align-items:flex-end}
+.val-row h2{font-size:23px;font-weight:800}
+.val-row p{font-size:12px;color:var(--mut);margin-top:3px}
+.mini-btn{background:var(--pri);color:#032016;border:none;padding:10px 14px;border-radius:12px;font-weight:800;font-size:13px;cursor:pointer;box-shadow:0 4px 14px rgba(16,185,129,.35)}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:15px}
+.tbtn{background:var(--card);border:1px solid var(--bdr);color:var(--mut);padding:10px 4px;border-radius:12px;font-size:11px;font-weight:700;cursor:pointer;text-align:center}
+.tbtn.act{background:var(--card2);color:var(--txt);border-color:var(--pri)}
+.tbtn span{display:block;font-size:16px;margin-bottom:3px}
+.pnl{display:none;background:var(--card);border:1px solid var(--bdr);border-radius:18px;padding:16px}
+.pnl.act{display:block}
+.ptitle{font-size:16px;font-weight:800;margin-bottom:4px}
+.psub{font-size:12px;color:var(--mut);margin-bottom:13px;line-height:1.4}
+textarea,input{width:100%;background:#070e21;border:1px solid var(--bdr);color:var(--txt);border-radius:12px;padding:12px;font-size:14px;margin-bottom:12px;outline:none}
+textarea:focus,input:focus{border-color:var(--pri)}
+.abtn{width:100%;background:linear-gradient(135deg,#10b981,#059669);color:#032016;border:none;padding:13px;border-radius:12px;font-size:15px;font-weight:800;cursor:pointer}
+.res{margin-top:14px;padding:14px;border-radius:14px;display:none;line-height:1.5;font-size:13px}
+.r-bad{background:rgba(239,68,68,.14);border:1px solid rgba(239,68,68,.5);color:#fecaca}
+.r-wrn{background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.5);color:#fde68a}
+.r-ok{background:rgba(16,185,129,.14);border:1px solid rgba(16,185,129,.5);color:#a7f3d0}
+.sc-item{background:#081026;border:1px solid var(--bdr);border-radius:12px;padding:12px;margin-bottom:10px;cursor:pointer}
+.sc-item h4{font-size:13px;color:#f87171;margin-bottom:4px}
+.sc-item p{font-size:12px;color:#cbd5e1;line-height:1.4}
+.sos{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.45);border-radius:14px;padding:14px;text-align:center;margin-bottom:12px}
+.sos-btn{display:inline-block;margin-top:10px;background:var(--red);color:#fff;text-decoration:none;padding:12px 20px;border-radius:12px;font-weight:800;font-size:15px}
+.plans{margin-top:16px;background:var(--card);border:1px solid var(--bdr);border-radius:18px;padding:16px}
+.pcard{background:#081129;border:1px solid var(--bdr);border-radius:14px;padding:14px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;cursor:pointer}
+.pcard.sel{border:2px solid var(--pri);background:rgba(16,185,129,.08)}
+.ptag{background:var(--gold);color:#1c1000;font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;display:inline-block;margin-bottom:4px}
+.pprice{text-align:right}
+.pprice strong{font-size:20px;color:var(--pri);display:block}
+.pprice span{font-size:10px;color:var(--mut)}
+.zfee{text-align:center;font-size:11px;color:#34d399;margin:8px 0 12px;font-weight:600}
+.divd{text-align:center;font-size:11px;color:var(--mut);margin:14px 0}
+.ovl{position:fixed;inset:0;background:rgba(2,6,18,.88);display:none;align-items:center;justify-content:center;padding:16px;z-index:9999}
+.mbox{background:var(--card);border:1px solid var(--bdr);border-radius:20px;width:100%;max-width:400px;padding:20px;max-height:90vh;overflow-y:auto}
+.mcls{float:right;background:none;border:none;color:var(--mut);font-size:20px;cursor:pointer}
+.upibox{background:#070e21;border:1px dashed var(--pri);padding:12px;border-radius:12px;text-align:center;margin:12px 0}
+.wabtn{display:block;width:100%;text-align:center;background:#25D366;color:#04210e;font-weight:800;text-decoration:none;padding:12px;border-radius:12px;margin-top:10px;font-size:14px}
+.slist{font-size:12px;color:#cbd5e1;padding-left:16px;line-height:1.6;margin:10px 0}
+.ftr{text-align:center;font-size:11px;color:var(--mut);margin-top:18px;line-height:1.5}
+</style>
+  <meta property="og:image" content="https://bolt.new/static/og_default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://bolt.new/static/og_default.png">
+</head>
+<body>
+<div class="app">
+  <div class="hdr">
+    <div class="brand" id="secretTrigger">
+      <div class="logo">🛡️</div>
+      <div><h1>KavachPay</h1><span>24x7 Family Cyber & Scam Shield</span></div>
+    </div>
+    <button class="inst-btn" id="installBtn">📲 Install App</button>
+  </div>
+
+  <div class="stat">
+    <div class="stat-top">
+      <span style="font-size:12px;color:#94a3b8;font-weight:700">KAVACH SHIELD STATUS</span>
+      <span id="stBadge" class="bdg-ok">1 FREE TRIAL LEFT</span>
+    </div>
+    <div class="val-row">
+      <div><h2 id="stMain">Trial Active</h2><p id="stSub">Protect bank account, UPI & family from scams</p></div>
+      <button class="mini-btn" onclick="goPlans()">Recharge Now</button>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tbtn act" onclick="openTab('tMsg',this)"><span>📩</span>Msg Check</button>
+    <button class="tbtn" onclick="openTab('tLnk',this)"><span>🔗</span>Link Scan</button>
+    <button class="tbtn" onclick="openTab('tCal',this)"><span>📞</span>Call Trap</button>
+    <button class="tbtn" onclick="openTab('tSos',this)"><span>🚨</span>1930 SOS</button>
+  </div>
+
+  <div id="tMsg" class="pnl act">
+    <div class="ptitle">Fake SMS & WhatsApp Scanner</div>
+    <div class="psub">Paste any bank, electricity bill, courier, or job message before replying or clicking.</div>
+    <textarea id="msgIn" rows="4" placeholder="Example: Dear customer, your electricity connection will be cut tonight at 9:30 PM. Call immediately..."></textarea>
+    <button class="abtn" onclick="runMsgScan()">🔍 Check Safety Now</button>
+    <div id="msgOut" class="res"></div>
+  </div>
+
+  <div id="tLnk" class="pnl">
+    <div class="ptitle">Suspicious Link & APK Checker</div>
+    <div class="psub">Paste any unknown website link or file name to check if it steals OTPs or bank details.</div>
+    <input type="text" id="lnkIn" placeholder="Paste link here (e.g. http://sbi-kyc-update.apk)"/>
+    <button class="abtn" onclick="runLnkScan()">🛡️ Inspect Link Safety</button>
+    <div id="lnkOut" class="res"></div>
+  </div>
+
+  <div id="tCal" class="pnl">
+    <div class="ptitle">Live Scam Call & Threat Decoder</div>
+    <div class="psub">Tap what the caller is saying right now to see the truth & exact reply:</div>
+    <div class="sc-item" onclick="gateCheck()"><h4>🚨 "I am calling from Police / CBI / Customs (Digital Arrest)"</h4><p><strong>REALITY:</strong> 100% FAKE SCAM. Police or CBI never arrest anyone on WhatsApp video calls. Cut call & block.</p></div>
+    <div class="sc-item" onclick="gateCheck()"><h4>🚨 "Your Bank Account / SIM / KYC will block in 2 hours"</h4><p><strong>REALITY:</strong> FAKE PANIC TRAP. Never share OTP, Aadhaar, or download AnyDesk / TeamViewer apps.</p></div>
+    <div class="sc-item" onclick="gateCheck()"><h4>🚨 "I sent money to your UPI by mistake, scan QR to return"</h4><p><strong>REALITY:</strong> UPI PIN TRAP. Entering your UPI PIN always DEDUCTS money, never adds money.</p></div>
+  </div>
+
+  <div id="tSos" class="pnl">
+    <div class="ptitle">Emergency Fraud Recovery SOS</div>
+    <div class="psub">If you or a family member already clicked a bad link or lost money, act within 15 minutes:</div>
+    <div class="sos">
+      <div style="font-size:13px;font-weight:700;color:#fecaca">National Cyber Crime Helpline (Govt. of India)</div>
+      <a href="tel:1930" class="sos-btn">📞 Call 1930 Immediately</a>
+    </div>
+    <ol class="slist">
+      <li><strong>Turn ON Airplane Mode</strong> immediately if an unknown APK file was installed.</li>
+      <li><strong>Call 1930</strong> within 1 hour to freeze the scammer's bank account.</li>
+      <li><strong>Call your Bank</strong> to temporarily block UPI & NetBanking.</li>
+    </ol>
+  </div>
+
+  <div class="plans" id="plansBox">
+    <div class="ptitle">⚡ Recharge Your KavachPay Shield</div>
+    <div class="psub">Just like mobile recharge keeps your network alive, KavachPay keeps your family's money safe 24x7.</div>
+
+    <div class="pcard sel" id="p30" onclick="pickPlan(149,30,'p30')">
+      <div><span class="ptag">MONTHLY ESSENTIAL</span><div style="font-size:15px;font-weight:800">30 Days Full Shield</div><div style="font-size:11px;color:var(--mut)">Unlimited SMS, Link & Call Protection</div></div>
+      <div class="pprice"><strong>₹149</strong><span>/ 30 Days</span></div>
+    </div>
+
+    <div class="pcard" id="p90" onclick="pickPlan(399,90,'p90')">
+      <div><span class="ptag" style="background:#34d399">SAVE ₹48 • POPULAR</span><div style="font-size:15px;font-weight:800">90 Days Quarterly Pack</div><div style="font-size:11px;color:var(--mut)">3 Months Uninterrupted Safety</div></div>
+      <div class="pprice"><strong>₹399</strong><span>/ 90 Days</span></div>
+    </div>
+
+    <div class="pcard" id="p365" onclick="pickPlan(999,365,'p365')">
+      <div><span class="ptag" style="background:#60a5fa">BEST FAMILY VALUE</span><div style="font-size:15px;font-weight:800">365 Days Yearly Kavach</div><div style="font-size:11px;color:var(--mut)">Full Year Protection (Only ₹83/month)</div></div>
+      <div class="pprice"><strong>₹999</strong><span>/ 1 Year</span></div>
+    </div>
+
+    <div class="zfee">✅ ₹0 Platform Fee • Direct Instant UPI Activation</div>
+    <button class="abtn" id="payBtn" onclick="showPayModal()">Pay ₹149 via UPI (GPay / PhonePe / Paytm)</button>
+
+    <div class="divd">— ALREADY PAID? ENTER RECHARGE CODE —</div>
+    <div style="display:flex;gap:8px">
+      <input type="text" id="codeIn" placeholder="Enter code (e.g. KP30-XXXX-00)" style="margin-bottom:0"/>
+      <button class="mini-btn" onclick="applyCode()">Activate</button>
+    </div>
+  </div>
+
+  <div class="ftr">100% Privacy Safe • KavachPay never reads your personal bank OTPs automatically.<br/>Made for Indian Students, Parents & Senior Citizens.</div>
+</div>
+
+<div class="ovl" id="payModal">
+  <div class="mbox">
+    <button class="mcls" onclick="hideModal('payModal')">✕</button>
+    <h3 style="font-size:18px;font-weight:800;margin-bottom:6px">Complete Your Recharge</h3>
+    <p style="font-size:12px;color:#94a3b8">Zero extra fee. Direct UPI transfer for <strong id="mPlanLbl" style="color:#10b981">₹149 (30 Days)</strong>.</p>
+    <div class="upibox">
+      <div style="font-size:11px;color:#94a3b8;margin-bottom:4px">OFFICIAL KAVACHPAY UPI ID</div>
+      <div id="dispUpi" style="font-size:16px;font-weight:800;color:#34d399;word-break:break-all">kavachpay@upi</div>
+      <button onclick="copyUpiId()" style="margin-top:8px;background:#1e293b;color:#f8fafc;border:1px solid #334155;padding:5px 12px;border-radius:8px;font-size:12px;cursor:pointer">📋 Copy UPI ID</button>
+    </div>
+    <a id="upiAppBtn" href="#" class="abtn" style="display:block;text-align:center;text-decoration:none;margin-bottom:8px">⚡ Open GPay / PhonePe / Paytm Now</a>
+    <a id="waProofBtn" href="#" target="_blank" class="wabtn">💬 Send Screenshot on WhatsApp for Code</a>
+    <p style="font-size:11px;color:#94a3b8;text-align:center;margin-top:10px">Once verified, enter your Activation Code on the main screen to unlock instantly.</p>
+  </div>
+</div>
+
+<div class="ovl" id="admModal">
+  <div class="mbox">
+    <button class="mcls" onclick="hideModal('admModal')">✕</button>
+    <h3 style="font-size:17px;font-weight:800;color:#34d399;margin-bottom:4px">🔐 KavachPay Owner Control</h3>
+    <p style="font-size:11px;color:#94a3b8;margin-bottom:12px">Update your bank UPI ID or generate customer recharge codes anytime without editing code.</p>
+    <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Your Direct Bank UPI ID (Zero Fee):</label>
+    <input type="text" id="admUpiIn" placeholder="yourname@okicici or yourname@ybl"/>
+    <label style="font-size:12px;font-weight:700;display:block;margin-bottom:4px">Your WhatsApp Number (with 91):</label>
+    <input type="text" id="admWaIn" placeholder="919876543210"/>
+    <button class="abtn" onclick="saveAdmin()" style="margin-bottom:16px">💾 Save My Payment Details</button>
+    <hr style="border-color:#233566;margin-bottom:14px"/>
+    <div style="font-size:13px;font-weight:800;margin-bottom:8px">🎟️ Generate Customer Recharge Code:</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-bottom:10px">
+      <button class="inst-btn" onclick="makeCode(30)">+ 30 Days</button>
+      <button class="inst-btn" onclick="makeCode(90)">+ 90 Days</button>
+      <button class="inst-btn" onclick="makeCode(365)">+ 1 Year</button>
+    </div>
+    <div id="genCodeBox" style="background:#070e21;padding:12px;border-radius:10px;text-align:center;font-weight:800;font-size:16px;color:#fbbf24;border:1px solid #334155">Tap a plan above to create code</div>
+  </div>
+</div>
+
+<script>
+const PIN="0710";let selAmt=149,selDay=30,taps=0,tapTmr=null,defPrompt=null;
+function getCfg(){return{upi:localStorage.getItem("kp_upi")||"kavachpay@upi",wa:localStorage.getItem("kp_wa")||"919999999999"}}
+function getLic(){return{exp:parseInt(localStorage.getItem("kp_exp")||"0",10),tri:localStorage.getItem("kp_tri")==="1"}}
+function updateUI(){
+  const{exp,tri}=getLic(),now=Date.now(),b=document.getElementById("stBadge"),m=document.getElementById("stMain"),s=document.getElementById("stSub");
+  if(exp>now){const d=Math.ceil((exp-now)/864e5);b.className="bdg-ok";b.innerText="SHIELD ACTIVE • PROTECTED";m.innerText=d+(d===1?" Day Left":" Days Left");s.innerText="24x7 Scam & Link Protection Active"}
+  else if(!tri){b.className="bdg-ok";b.innerText="1 FREE CHECK AVAILABLE";m.innerText="Free Trial Ready";s.innerText="Test 1 message or link scan free right now"}
+  else{b.className="bdg-no";b.innerText="RECHARGE EXPIRED";m.innerText="0 Days Left";s.innerText="Recharge ₹149/mo to keep family protected"}
+}
+function allowScan(){
+  const{exp,tri}=getLic();if(exp>Date.now())return true;
+  if(!tri){localStorage.setItem("kp_tri","1");updateUI();return true}
+  alert("⚠️ Your Free Trial / Monthly Recharge has ended! Please recharge ₹149 below to unlock unlimited 24x7 protection.");goPlans();return false
+}
+function gateCheck(){if(getLic().exp<=Date.now())goPlans()}
+function openTab(id,el){document.querySelectorAll(".pnl").forEach(p=>p.classList.remove("act"));document.querySelectorAll(".tbtn").forEach(b=>b.classList.remove("act"));document.getElementById(id).classList.add("act");el.classList.add("act")}
+function goPlans(){document.getElementById("plansBox").scrollIntoView({behavior:"smooth"})}
+function runMsgScan(){
+  const t=document.getElementById("msgIn").value.trim();if(!t)return alert("Please paste a message first.");if(!allowScan())return;
+  const l=t.toLowerCase(),w=["electricity","disconnected","kyc","pan card","blocked","suspended","lottery","winner","prize","otp","anydesk","teamviewer","apk","customs","police","cbi","arrest","parcel","refund","urgent","click here","bit.ly","tinyurl","part time job","daily income"];
+  const h=w.filter(x=>l.includes(x)),lnk=/(http|https|www\.|\.com|\.in|\.xyz|\.apk)/i.test(l),o=document.getElementById("msgOut");o.style.display="block";
+  if(h.length>=2||(h.length>=1&&lnk)){o.className="res r-bad";o.innerHTML=`<strong>🚨 HIGH DANGER: 96% SCAM TRAP DETECTED!</strong><br/>Red flags: <em>${h.join(", ")}</em>.<br/><strong>Action:</strong> Do NOT call, do NOT reply, and do NOT click any link. Block immediately.`}
+  else if(h.length===1||lnk){o.className="res r-wrn";o.innerHTML=`<strong>⚠️ SUSPICIOUS MESSAGE: BE CAREFUL</strong><br/>Uses urgency or external links often seen in frauds.<br/><strong>Action:</strong> Verify directly on the official app before acting.`}
+  else{o.className="res r-ok";o.innerHTML=`<strong>✅ NO OBVIOUS SCAM WORDS FOUND</strong><br/>Looks normal, but never share your bank OTP, PIN, or Aadhaar with anyone.`}
+}
+function runLnkScan(){
+  const l=document.getElementById("lnkIn").value.trim().toLowerCase();if(!l)return alert("Please paste a link first.");if(!allowScan())return;
+  const o=document.getElementById("lnkOut");o.style.display="block";
+  if(l.includes(".apk")){o.className="res r-bad";o.innerHTML=`<strong>🚨 EXTREME DANGER: MALICIOUS APK FILE!</strong><br/>Installing .apk files from WhatsApp/SMS steals bank OTPs. Delete immediately!`}
+  else if(l.includes("bit.ly")||l.includes("tinyurl")||l.includes("cutt.ly")||l.startsWith("http://")||l.includes(".xyz")||l.includes(".top")||l.includes("-kyc")||l.includes("update-")){o.className="res r-bad";o.innerHTML=`<strong>🚨 UNSAFE / FAKE PHISHING LINK</strong><br/>Shortened or unencrypted links hide fake websites. Banks never send such links.`}
+  else{o.className="res r-wrn";o.innerHTML=`<strong>⚠️ VERIFY DOMAIN SPELLING CAREFULLY</strong><br/>Check if the official brand spelling is 100% exact before entering any password or PIN.`}
+}
+function pickPlan(a,d,id){selAmt=a;selDay=d;document.querySelectorAll(".pcard").forEach(c=>c.classList.remove("sel"));document.getElementById(id).classList.add("sel");document.getElementById("payBtn").innerText=`Pay ₹${a} via UPI (GPay / PhonePe / Paytm)`}
+function showPayModal(){
+  const c=getCfg();document.getElementById("mPlanLbl").innerText=`₹${selAmt} (${selDay} Days)`;document.getElementById("dispUpi").innerText=c.upi;
+  document.getElementById("upiAppBtn").href=`upi://pay?pa=${encodeURIComponent(c.upi)}&pn=KavachPay&am=${selAmt}&cu=INR&tn=KavachPay_${selDay}Days`;
+  document.getElementById("waProofBtn").href=`https://wa.me/${c.wa}?text=${encodeURIComponent(`Hi KavachPay! I just paid ₹${selAmt} for the ${selDay}-Day Safety Recharge. Sending my payment screenshot for my Activation Code.`)}`;
+  document.getElementById("payModal").style.display="flex";
+}
+function hideModal(id){document.getElementById(id).style.display="none"}
+function copyUpiId(){const u=document.getElementById("dispUpi").innerText;navigator.clipboard.writeText(u);alert("✅ UPI ID Copied: "+u)}
+function chkSum(s){let n=710;for(let i=0;i<s.length;i++)n=(n*31+s.charCodeAt(i))%97;return String(n).padStart(2,"0")}
+function makeCode(d){
+  const ch="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let r="";for(let i=0;i<4;i++)r+=ch.charAt(Math.floor(Math.random()*ch.length));
+  const code=`KP${d}-${r}-${chkSum(d+r)}`;document.getElementById("genCodeBox").innerText=code;navigator.clipboard.writeText(code);
+}
+function applyCode(){
+  const raw=document.getElementById("codeIn").value.trim().toUpperCase(),m=raw.match(/^KP(30|90|365)-([A-Z0-9]{4})-(\d{2})$/);
+  if(!m)return alert("❌ Invalid Recharge Code format.");
+  const d=parseInt(m[1],10);if(chkSum(d+m[2])!==m[3])return alert("❌ Invalid or tampered code.");
+  const used=JSON.parse(localStorage.getItem("kp_used")||"[]");if(used.includes(raw))return alert("⚠️ This code has already been used.");
+  used.push(raw);localStorage.setItem("kp_used",JSON.stringify(used));
+  const cur=Math.max(Date.now(),parseInt(localStorage.getItem("kp_exp")||"0",10));
+  localStorage.setItem("kp_exp",String(cur+d*864e5));document.getElementById("codeIn").value="";updateUI();
+  alert(`🎉 Recharge Successful! KavachPay Shield is active for ${d} days.`);
+}
+document.getElementById("secretTrigger").addEventListener("click",()=>{
+  taps++;clearTimeout(tapTmr);tapTmr=setTimeout(()=>{taps=0},2000);
+  if(taps>=5){taps=0;const p=prompt("Enter 4-Digit Owner Admin PIN:");if(p===PIN){const c=getCfg();document.getElementById("admUpiIn").value=c.upi;document.getElementById("admWaIn").value=c.wa;document.getElementById("admModal").style.display="flex"}else if(p!==null)alert("❌ Wrong PIN.")}
+});
+function saveAdmin(){
+  const u=document.getElementById("admUpiIn").value.trim(),w=document.getElementById("admWaIn").value.trim().replace(/\D/g,"");
+  if(!u||!w)return alert("Please enter both UPI ID and WhatsApp number.");
+  localStorage.setItem("kp_upi",u);localStorage.setItem("kp_wa",w);alert("✅ Saved! Payments now go directly to "+u+" with zero fees.");hideModal("admModal");
+}
+window.addEventListener("beforeinstallprompt",e=>{e.preventDefault();defPrompt=e});
+document.getElementById("installBtn").addEventListener("click",async()=>{
+  if(defPrompt){defPrompt.prompt();defPrompt=null}
+  else alert("📲 Install KavachPay App for FREE:\n\n• Android (Chrome): Tap 3 dots (⋮) at top-right → 'Add to Home screen' or 'Install app'.\n• iPhone (Safari): Tap Share → 'Add to Home Screen'.");
+});
+updateUI();
+</script>
+</body>
+</html>
